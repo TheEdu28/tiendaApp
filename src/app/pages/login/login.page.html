@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="login-container">
+    <div class="logo-container">
+      <ion-icon name="storefront" color="primary" class="logo-icon"></ion-icon>
+      <h1>Gestión de Tienda</h1>
+    </div>
+
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Iniciar Sesión</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="onLogin()">
+          <ion-item>
+            <ion-input
+              label="Usuario"
+              labelPlacement="floating"
+              type="text"
+              [(ngModel)]="username"
+              name="username"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Contraseña"
+              labelPlacement="floating"
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item lines="none" class="remember-item">
+            <ion-checkbox [(ngModel)]="rememberMe" name="rememberMe" slot="start"></ion-checkbox>
+            <ion-label>Recordar usuario y contraseña</ion-label>
+          </ion-item>
+
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p class="error-message">{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-button expand="block" type="submit" class="ion-margin-top">
+            Ingresar
+          </ion-button>
+
+          <div class="register-link">
+            <ion-text color="medium">
+              ¿No tienes cuenta?
+            </ion-text>
+            <ion-button fill="clear" routerLink="/register">
+              Registrarse
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

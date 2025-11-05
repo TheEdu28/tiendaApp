@@ -1,0 +1,54 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 20px;
+}
+
+.logo-container {
+  text-align: center;
+  margin-bottom: 2rem;
+
+  .logo-icon {
+    font-size: 80px;
+    margin-bottom: 1rem;
+  }
+
+  h1 {
+    color: var(--ion-color-primary);
+    margin: 0;
+  }
+}
+
+ion-card {
+  width: 100%;
+  max-width: 400px;
+  margin: 0;
+}
+
+.error-message {
+  font-size: 0.875rem;
+  margin: 0.5rem 0;
+  text-align: center;
+}
+
+.remember-item {
+  margin-top: 1rem;
+  --padding-start: 0;
+  
+  ion-label {
+    margin-left: 0.5rem;
+    font-size: 0.9rem;
+  }
+}
+
+.register-link {
+  text-align: center;
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}

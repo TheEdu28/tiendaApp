@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/clients"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditMode ? 'Editar Cliente' : 'Nuevo Cliente' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <div class="form-container">
+    <ion-card>
+      <ion-card-content>
+        <form (ngSubmit)="onSubmit()">
+          <ion-item>
+            <ion-input
+              label="Nombre del Cliente *"
+              labelPlacement="floating"
+              type="text"
+              [(ngModel)]="client.name"
+              name="name"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Domicilio *"
+              labelPlacement="floating"
+              type="text"
+              [(ngModel)]="client.address"
+              name="address"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Teléfono *"
+              labelPlacement="floating"
+              type="tel"
+              [(ngModel)]="client.phone"
+              name="phone"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="Correo Electrónico *"
+              labelPlacement="floating"
+              type="email"
+              [(ngModel)]="client.email"
+              name="email"
+              required
+            ></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-input
+              label="URL de Imagen (opcional)"
+              labelPlacement="floating"
+              type="url"
+              [(ngModel)]="client.imageUrl"
+              name="imageUrl"
+              placeholder="https://ejemplo.com/imagen.jpg"
+            ></ion-input>
+          </ion-item>
+
+          <div class="preview-image" *ngIf="client.imageUrl">
+            <p class="preview-label">Vista previa:</p>
+            <img [src]="client.imageUrl" alt="Preview" />
+          </div>
+
+          <ion-text color="danger" *ngIf="errorMessage">
+            <p class="error-message">{{ errorMessage }}</p>
+          </ion-text>
+
+          <ion-button expand="block" type="submit" class="ion-margin-top">
+            {{ isEditMode ? 'Actualizar Cliente' : 'Guardar Cliente' }}
+          </ion-button>
+
+          <ion-button expand="block" fill="outline" routerLink="/clients" class="ion-margin-top">
+            Cancelar
+          </ion-button>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

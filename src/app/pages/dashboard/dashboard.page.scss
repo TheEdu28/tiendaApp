@@ -1,0 +1,69 @@
+.store-avatar {
+  width: 40px;
+  height: 40px;
+  margin-left: 8px;
+}
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-section {
+  text-align: center;
+  margin: 2rem 0;
+
+  h1 {
+    color: var(--ion-color-primary);
+    margin: 0;
+    font-size: 2rem;
+  }
+
+  p {
+    color: var(--ion-color-medium);
+    margin: 0.5rem 0;
+  }
+}
+
+.card-content {
+  text-align: center;
+  padding: 2rem 1rem;
+
+  .icon-container {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+
+    .menu-icon {
+      font-size: 50px;
+      font-weight: 500;
+    }
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--ion-color-dark);
+    font-size: 1.5rem;
+  }
+}
+
+ion-card[button] {
+  cursor: pointer;
+  transition: transform 0.2s;
+
+  &:hover {
+    transform: translateY(-4px);
+  }
+}
+
+.info-section {
+  margin-top: 2rem;
+
+  ion-item {
+    --padding-start: 0;
+  }
+}
